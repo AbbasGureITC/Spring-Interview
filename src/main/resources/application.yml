@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: springboot-interview
+  datasource:
+    url: jdbc:h2:mem:drilldb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
