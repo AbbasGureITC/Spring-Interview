@@ -65,13 +65,13 @@ bean to be picked up by component scanning. The different names exist for
 *readability and tooling*, not different technical behavior (with one exception:
 `@Repository` also enables exception translation, see below).
 
-| Annotation | Layer | Notes |
-|---|---|---|
-| `@Component` | generic | base annotation, use when nothing more specific fits |
-| `@Service` | business/service logic | purely semantic — no extra behavior over `@Component` |
-| `@Repository` | data access | translates JPA/JDBC exceptions into Spring's unchecked `DataAccessException` hierarchy |
-| `@Controller` | web (returns views) | used with view resolvers (Thymeleaf, JSP) |
-| `@RestController` | web (returns data) | `@Controller` + `@ResponseBody` combined — every method's return value is serialized straight to the response body (usually JSON) |
+| Annotation        | Layer                  | Notes                                                                                                                             |
+|-------------------|------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| `@Component`      | generic                | base annotation, use when nothing more specific fits                                                                              |
+| `@Service`        | business/service logic | purely semantic — no extra behavior over `@Component`                                                                             |
+| `@Repository`     | data access            | translates JPA/JDBC exceptions into Spring's unchecked `DataAccessException` hierarchy                                            |
+| `@Controller`     | web (returns views)    | used with view resolvers (Thymeleaf, JSP)                                                                                         |
+| `@RestController` | web (returns data)     | `@Controller` + `@ResponseBody` combined — every method's return value is serialized straight to the response body (usually JSON) |
 
 ```java
 @RestController
