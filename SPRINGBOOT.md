@@ -200,15 +200,15 @@ public class PaymentController {
 }
 ```
 
-| Annotation | Purpose |
-|---|---|
-| `@RequestMapping("/payments")` | base path for all methods in the controller (class-level), or maps a method (method-level, older style — `@GetMapping` etc. are shorthand for this + a fixed HTTP verb) |
-| `@GetMapping` / `@PostMapping` / `@PutMapping` / `@PatchMapping` / `@DeleteMapping` | verb-specific shorthand for `@RequestMapping(method = ...)` |
-| `@PathVariable` | binds a `{placeholder}` from the URL path |
-| `@RequestParam` | binds a query-string parameter (`?status=SETTLED`) |
-| `@RequestBody` | deserializes the JSON request body into a Java object (via Jackson) |
-| `@Valid` | triggers Bean Validation (`jakarta.validation`) annotations on the bound object (`@NotNull`, `@Positive`, etc.) |
-| `ResponseEntity<T>` | lets you control status code + headers + body explicitly, instead of always returning 200 |
+| Annotation                                                                          | Purpose                                                                                                                                                                 |
+|-------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `@RequestMapping("/payments")`                                                      | base path for all methods in the controller (class-level), or maps a method (method-level, older style — `@GetMapping` etc. are shorthand for this + a fixed HTTP verb) |
+| `@GetMapping` / `@PostMapping` / `@PutMapping` / `@PatchMapping` / `@DeleteMapping` | verb-specific shorthand for `@RequestMapping(method = ...)`                                                                                                             |
+| `@PathVariable`                                                                     | binds a `{placeholder}` from the URL path                                                                                                                               |
+| `@RequestParam`                                                                     | binds a query-string parameter (`?status=SETTLED`)                                                                                                                      |
+| `@RequestBody`                                                                      | deserializes the JSON request body into a Java object (via Jackson)                                                                                                     |
+| `@Valid`                                                                            | triggers Bean Validation (`jakarta.validation`) annotations on the bound object (`@NotNull`, `@Positive`, etc.)                                                         |
+| `ResponseEntity<T>`                                                                 | lets you control status code + headers + body explicitly, instead of always returning 200                                                                               |
 
 **Centralized exception handling** — instead of try/catch in every controller
 method:
@@ -365,12 +365,12 @@ production profiles — enable explicitly via
 
 ## 8. Testing
 
-| Annotation | Loads | Use for |
-|---|---|---|
-| `@SpringBootTest` | full ApplicationContext | true integration tests, end-to-end through real (or embedded H2) beans |
-| `@WebMvcTest(PaymentController.class)` | just the web layer | controller tests — mock the service layer with `@MockBean` |
-| `@DataJpaTest` | just the JPA layer + embedded DB | repository tests |
-| plain JUnit + Mockito, no Spring annotation | nothing | true unit tests — fastest, no container startup |
+| Annotation                                  | Loads                            | Use for                                                                |
+|---------------------------------------------|----------------------------------|------------------------------------------------------------------------|
+| `@SpringBootTest`                           | full ApplicationContext          | true integration tests, end-to-end through real (or embedded H2) beans |
+| `@WebMvcTest(PaymentController.class)`      | just the web layer               | controller tests — mock the service layer with `@MockBean`             |
+| `@DataJpaTest`                              | just the JPA layer + embedded DB | repository tests                                                       |
+| plain JUnit + Mockito, no Spring annotation | nothing                          | true unit tests — fastest, no container startup                        |
 
 ```java
 @SpringBootTest
@@ -470,18 +470,18 @@ silently takes priority and disables the auto-configured one.
 
 ## 11. Quick Import Reference
 
-| Import | What it's for |
-|---|---|
-| `org.springframework.stereotype.*` | `@Component`, `@Service`, `@Repository` |
-| `org.springframework.web.bind.annotation.*` | `@RestController`, `@RequestMapping`, `@GetMapping`, `@RequestBody`, etc. |
-| `org.springframework.beans.factory.annotation.*` | `@Autowired`, `@Value`, `@Qualifier` |
-| `org.springframework.context.annotation.*` | `@Configuration`, `@Bean`, `@Profile`, `@ComponentScan` |
-| `org.springframework.boot.context.properties.*` | `@ConfigurationProperties` |
-| `jakarta.persistence.*` | `@Entity`, `@Id`, `@GeneratedValue`, `@Column`, `@ManyToOne`, etc. (JPA spec itself, not Spring-specific) |
-| `org.springframework.data.jpa.repository.*` | `JpaRepository`, `@Query` |
-| `org.springframework.transaction.annotation.Transactional` | `@Transactional` |
-| `jakarta.validation.constraints.*` | `@NotNull`, `@Positive`, `@Size`, etc. (Bean Validation spec) |
-| `org.springframework.security.config.annotation.web.builders.HttpSecurity` | security filter chain config |
-| `org.springframework.boot.test.context.SpringBootTest` | integration test bootstrap |
-| `org.springframework.boot.test.mock.mockito.MockBean` | mock a bean inside a Spring test context |
-| `org.springframework.test.web.servlet.MockMvc` | simulate HTTP requests without a real server |
+| Import                                                                     | What it's for                                                                                             |
+|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| `org.springframework.stereotype.*`                                         | `@Component`, `@Service`, `@Repository`                                                                   |
+| `org.springframework.web.bind.annotation.*`                                | `@RestController`, `@RequestMapping`, `@GetMapping`, `@RequestBody`, etc.                                 |
+| `org.springframework.beans.factory.annotation.*`                           | `@Autowired`, `@Value`, `@Qualifier`                                                                      |
+| `org.springframework.context.annotation.*`                                 | `@Configuration`, `@Bean`, `@Profile`, `@ComponentScan`                                                   |
+| `org.springframework.boot.context.properties.*`                            | `@ConfigurationProperties`                                                                                |
+| `jakarta.persistence.*`                                                    | `@Entity`, `@Id`, `@GeneratedValue`, `@Column`, `@ManyToOne`, etc. (JPA spec itself, not Spring-specific) |
+| `org.springframework.data.jpa.repository.*`                                | `JpaRepository`, `@Query`                                                                                 |
+| `org.springframework.transaction.annotation.Transactional`                 | `@Transactional`                                                                                          |
+| `jakarta.validation.constraints.*`                                         | `@NotNull`, `@Positive`, `@Size`, etc. (Bean Validation spec)                                             |
+| `org.springframework.security.config.annotation.web.builders.HttpSecurity` | security filter chain config                                                                              |
+| `org.springframework.boot.test.context.SpringBootTest`                     | integration test bootstrap                                                                                |
+| `org.springframework.boot.test.mock.mockito.MockBean`                      | mock a bean inside a Spring test context                                                                  |
+| `org.springframework.test.web.servlet.MockMvc`                             | simulate HTTP requests without a real server                                                              |
