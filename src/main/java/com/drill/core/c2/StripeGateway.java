@@ -9,4 +9,9 @@ public class StripeGateway implements PaymentGateway {
     public String authorize(String cardToken, int amountCents) {
         return "stripe:" + cardToken + ":" + amountCents;
     }
+
+    @Override
+    public Region supportRegion() {
+        return Region.UK;
+    }
 }

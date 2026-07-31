@@ -9,4 +9,9 @@ public class PaypalGateway implements PaymentGateway {
     public String authorize(String cardToken, int amountCents) {
         return "paypal:" + cardToken + ":" + amountCents;
     }
+
+    @Override
+    public Region supportRegion() {
+        return Region.SOM;
+    }
 }
