@@ -5,6 +5,14 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * Regression test for the C4 drill: {@code ReportExportConfig.reportExporter()}
+ * used to declare {@code BaseReportExporter} as its return type instead of
+ * {@link ReportExporter}, which made Spring unable to recognize the bean as a
+ * candidate for {@link ReportService}'s {@code ReportExporter} dependency.
+ * Uses {@link ApplicationContextRunner} rather than {@code @SpringBootTest} so
+ * the context only ever contains this drill's own beans.
+ */
 class ReportServiceContextTest {
 
     private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
