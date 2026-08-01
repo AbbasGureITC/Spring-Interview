@@ -18,7 +18,8 @@ management:
 webhook:
   retry:
     max-attempts: 5
-
+api:
+  key: secret-key-123
 app:
   retry:
     max-attempts: 7
