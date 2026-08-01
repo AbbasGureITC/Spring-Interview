@@ -18,3 +18,8 @@ management:
 webhook:
   retry:
     max-attempts: 5
+
+app:
+  retry:
+    max-attempts: 7
+    backoff-millis: 250
