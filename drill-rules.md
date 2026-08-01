@@ -69,7 +69,7 @@ sent in the current tier), and `history` (list of `{date, id, topic}`).
 - C1. Field-injected `@Autowired` service is impossible to unit test without spinning up Spring — a hand-written `new Service(...)` in a plain test throws NPE on the dependency.
 - C2. Two beans implement the same interface; the app fails to start with an ambiguous-bean error.
 - C3. A `@Value`-injected config field is always null/default at runtime despite being set correctly in `application.yml`.
-- C4. A `@Bean` method's declared return type is a concrete class instead of the interface a consumer expects, so autowiring the interface type fails elsewhere.
+- C4. A `@Bean` method's declared return type is a concrete class instead of the interface a consumer expects, so autowiring the interface type fails elsewhere.**
 - C5. A `@ConfigurationProperties`-annotated class never binds any values — always defaults.
 - C6. App fails to start with `BeanCurrentlyInCreationException` — two services depend on each other.
 - C7. A `@Component` class is never picked up at runtime even though it's correctly annotated.

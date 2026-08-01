@@ -7,7 +7,7 @@ package com.drill.core.c4;
 // hardcoded format string, so any future exporter (CSV, XLSX, ...) can reuse
 // it the same way without inheriting anything. Method is public (not
 // protected) since composition means callers reach it via a held reference,
-// not via a subclass relationship - protected's only purpose is signalling
+// not via a subclass relationship - protected's only purpose is signaling
 // "for my subclasses", which no longer applies here.
 public class ReportFormatter {
     public String wrapWithFormat(String reportName, String format) {

@@ -49,12 +49,8 @@ import org.springframework.context.annotation.Configuration;
 public class ReportExportConfig {
 
     @Bean
-    public ReportFormatter reportFormatter() {
-        return new ReportFormatter();
-    }
+    public ReportFormatter reportFormatter() { return new ReportFormatter(); }
 
     @Bean
-    public ReportExporter reportExporter(ReportFormatter reportFormatter) {
-        return new PdfReportExporter(reportFormatter);
-    }
+    public ReportExporter reportExporter(ReportFormatter reportFormatter) { return new PdfReportExporter(reportFormatter); }
 }
